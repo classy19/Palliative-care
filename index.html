@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palliative Care</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alexandria@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alexandria@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alexandria@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/300-italic.css">
+<style>
+:root{--sky:#959cdc;--deep:#6f73d4;--mag:#e3066f;--wine:#5b0a45;--ink:#2d1745;--cream:#fdf0dc;--blush:#f8b4c4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Alexandria,system-ui,sans-serif;color:var(--ink);background:linear-gradient(170deg,#989fda 0%,#96a2e6 35%,#8d88d9 65%,var(--deep) 100%) fixed;min-height:100vh;line-height:1.75;overflow-x:hidden}
+.fl{position:fixed;pointer-events:none;z-index:0}
+.f1{width:min(115vw,640px);top:-12vw;left:-20vw}
+.f2{width:min(150vw,820px);bottom:-28vw;right:-45vw}
+.spin{transform-origin:0 0;animation:sway 11s ease-in-out infinite alternate}
+.f2 .spin{animation-duration:14s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-9deg) scale(.97)}to{transform:rotate(11deg) scale(1.04)}}
+main{position:relative;z-index:1;max-width:1060px;margin:auto;padding:0 18px 70px}
+header{min-height:52vh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:40px 0 34px}
+h1{font:italic 300 clamp(4rem,17vw,9.5rem)/.92 Fraunces,Georgia,serif;color:#fff;direction:ltr;text-shadow:0 0 26px rgba(91,10,69,.55),0 2px 60px rgba(91,10,69,.4);letter-spacing:-.03em}
+h1 span{display:block}h1 span+span{color:var(--cream);transform:translateX(.35em)}
+header p{margin-top:22px;font-weight:500;color:#fff;font-size:1.05rem;text-shadow:0 1px 14px var(--wine)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto 32px}
+.tab{font:700 1.25rem Alexandria,sans-serif;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding:20px 10px;border-radius:60px 10px 60px 10px;cursor:pointer;transition:.35s}
+.tab small{display:block;font-weight:300;font-size:.78rem}
+.tab:nth-child(2){border-radius:10px 60px 10px 60px}
+.tab[aria-pressed=true]{background:radial-gradient(circle at 50% 130%,#8d0046,var(--mag) 55%,#f46d9f);color:#fff;border-color:transparent;box-shadow:0 14px 40px -8px rgba(227,6,111,.7);transform:translateY(-4px)}
+.tab:focus-visible,summary:focus-visible,.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hint{text-align:center;color:#fff;font-weight:300}
+.grid{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:flex-start}
+.card{display:none;position:relative;overflow:hidden;flex:1 1 320px;max-width:500px;padding:30px 24px 26px;border-radius:44px 14px 44px 14px;background:rgba(255,248,240,.84);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid #fff;box-shadow:0 30px 60px -30px rgba(45,23,69,.6)}
+.card.show{display:block;animation:bloom .7s cubic-bezier(.2,.8,.2,1) both}
+.card.show+.card.show{animation-delay:.12s}
+@keyframes bloom{from{opacity:0;transform:translateY(40px) scale(.93);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+.halo{position:absolute;width:190px;height:190px;top:-80px;left:-60px;border-radius:50%;background:radial-gradient(circle,var(--mag),var(--blush) 45%,transparent 72%);filter:blur(14px);opacity:.7}
+.card>*:not(.halo){position:relative}
+.country{display:inline-block;background:#d9e59a;border-radius:30px;padding:2px 14px;font-size:.78rem;font-weight:500}
+h2{font-size:1.4rem;line-height:1.55;margin-top:14px;color:var(--wine)}
+.en{font:italic 300 1.08rem/1.4 Fraunces,Georgia,serif;color:var(--mag);text-align:right;margin-top:4px}
+.uni{font-size:.86rem;font-weight:300;margin-top:10px}
+dl{margin:18px 0}
+.fact{padding:12px 0;border-top:1px solid rgba(227,6,111,.2)}
+dt{font-size:.76rem;font-weight:700;color:var(--mag)}dd{font-size:.9rem}
+strong{color:var(--wine);font-size:1.12em}
+details{background:rgba(255,255,255,.7);border-radius:18px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mag);font-size:1.3rem;line-height:1.2}
+details[open] summary::after{content:"−"}
+ul{list-style:none;padding-bottom:10px}
+li{position:relative;padding:8px 18px 8px 0;font-size:.86rem}
+li::before{content:"";position:absolute;right:0;top:15px;width:9px;height:9px;border-radius:9px 0 9px 0;background:var(--mag)}
+li small{display:block;text-align:right;color:#7b628c;font-size:.74rem}
+.go{display:block;text-align:center;margin-top:16px;background:var(--wine);color:#fff;text-decoration:none;padding:13px;border-radius:40px;font-weight:500;font-size:.9rem}
+footer{text-align:center;color:#fff;font-size:.74rem;font-weight:300;margin-top:36px}
+@media (prefers-reduced-motion:reduce){.spin,.card.show{animation:none}}
+</style></head><body>
+<svg class="fl f1" viewBox="-200 -200 400 400" aria-hidden="true"><defs>
+<radialGradient id="pA" gradientUnits="objectBoundingBox" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#8d0046"/><stop offset=".28" stop-color="#e3066f"/><stop offset=".68" stop-color="#f79ab5"/><stop offset="1" stop-color="#fbdccf"/></radialGradient>
+<radialGradient id="pB" cx=".5" cy="1" r="1.05"><stop offset="0" stop-color="#ef7ea5"/><stop offset=".4" stop-color="#f8c3c6"/><stop offset="1" stop-color="#fdf0d8"/></radialGradient>
+</defs><g class="spin"><path d="M10 0 Q 110 -30 200 40" stroke="#cfe08f" stroke-width="9" fill="none" style="filter:blur(5px)"/><g transform="translate(0 0) rotate(-70)" opacity="0.9" style="filter:blur(9px)"><path d="M0 0 C 71.5 -30.599999999999998, 101.4 -139.4, 0 -170 C -101.4 -139.4, -71.5 -30.599999999999998, 0 0Z" fill="url(#pA)"/></g><g transform="translate(0 0) rotate(20)" opacity="1" style="filter:blur(7px)"><path d="M0 0 C 60.50000000000001 -27.0, 85.8 -122.99999999999999, 0 -150 C -85.8 -122.99999999999999, -60.50000000000001 -27.0, 0 0Z" fill="url(#pB)"/></g><g transform="translate(0 0) rotate(115)" opacity="1" style="filter:blur(6px)"><path d="M0 0 C 66.0 -29.7, 93.60000000000001 -135.29999999999998, 0 -165 C -93.60000000000001 -135.29999999999998, -66.0 -29.7, 0 0Z" fill="url(#pA)"/></g><g transform="translate(0 0) rotate(195)" opacity="1" style="filter:blur(3px)"><path d="M0 0 C 57.75000000000001 -28.799999999999997, 81.9 -131.2, 0 -160 C -81.9 -131.2, -57.75000000000001 -28.799999999999997, 0 0Z" fill="url(#pB)"/></g><g transform="translate(0 0) rotate(255)" opacity="1" style="filter:blur(2px)"><path d="M0 0 C 44.0 -25.2, 62.400000000000006 -114.8, 0 -140 C -62.400000000000006 -114.8, -44.0 -25.2, 0 0Z" fill="url(#pA)"/></g></g></svg><svg class="fl f2" viewBox="-200 -200 400 400" aria-hidden="true"><g class="spin"><path d="M-10 0 Q -120 -10 -200 -55" stroke="#cfe08f" stroke-width="8" fill="none" style="filter:blur(4px)"/><g transform="translate(0 0) rotate(75)" opacity="1" style="filter:blur(5px)"><path d="M0 0 C 68.75 -31.5, 97.5 -143.5, 0 -175 C -97.5 -143.5, -68.75 -31.5, 0 0Z" fill="url(#pA)"/></g><g transform="translate(0 0) rotate(155)" opacity="0.9" style="filter:blur(10px)"><path d="M0 0 C 68.75 -30.599999999999998, 97.5 -139.4, 0 -170 C -97.5 -139.4, -68.75 -30.599999999999998, 0 0Z" fill="url(#pA)"/></g><g transform="translate(0 0) rotate(235)" opacity="1" style="filter:blur(12px)"><path d="M0 0 C 77.0 -32.4, 109.2 -147.6, 0 -180 C -109.2 -147.6, -77.0 -32.4, 0 0Z" fill="url(#pB)"/></g><g transform="translate(0 0) rotate(5)" opacity="1" style="filter:blur(3px)"><path d="M0 0 C 38.5 -27.0, 54.6 -122.99999999999999, 0 -150 C -54.6 -122.99999999999999, -38.5 -27.0, 0 0Z" fill="url(#pA)"/></g><g transform="translate(0 0) rotate(-42)" opacity="1" style="filter:blur(2px)"><path d="M0 0 C 55.00000000000001 -29.7, 78.0 -135.29999999999998, 0 -165 C -78.0 -135.29999999999998, -55.00000000000001 -29.7, 0 0Z" fill="url(#pB)"/></g></g></svg>
+<main>
+<header><h1><span>Palliative</span><span>Care</span></h1><p>تخصص الرعاية التلطيفية، برامج الماجستير</p></header>
+<nav class="tabs" aria-label="نظام الدراسة">
+<button class="tab" data-t="online" aria-pressed="false">عن بُعد<small>برنامجان</small></button>
+<button class="tab" data-t="hybrid" aria-pressed="false">هجين<small>برنامج واحد</small></button>
+</nav>
+<p class="hint">اختاري نظام الدراسة لعرض البرامج</p>
+<section class="grid" aria-live="polite"><article class="card" data-mode="online">
+<div class="halo"></div>
+<p class="country">المملكة المتحدة</p>
+<h2>ماجستير العلوم في الرعاية التلطيفية</h2>
+<p class="en" dir="ltr">MSc Palliative Care: Implementing Best Practice</p>
+<p class="uni">كلية الطب هال يورك <bdi dir="ltr">(Hull York Medical School)</bdi>، شراكة بين جامعتي هال ويورك</p>
+<dl><div class="fact"><dt>نظام الدراسة</dt><dd>عن بُعد <bdi dir="ltr">100%</bdi>، مع نقاش أسبوعي مباشر لمدة ساعة تقريباً</dd></div><div class="fact"><dt>المدة</dt><dd>سنة بدوام كامل، أو سنتان إلى 3 سنوات بدوام جزئي. للتسريع اختاري الدوام الكامل</dd></div><div class="fact"><dt>الرسوم</dt><dd><strong><bdi dir="ltr">£13,920</bdi></strong> إجمالاً. بالجزئي: <bdi dir="ltr">£6,960</bdi> سنوياً لسنتين، أو <bdi dir="ltr">£4,640</bdi> لثلاث (دفعة 2027)</dd></div><div class="fact"><dt>الشهادة</dt><dd>ماجستير علوم تمنحه جامعتا هال ويورك</dd></div></dl>
+<details><summary>أبرز المواد</summary><ul class="mods"><li><span>أبحاث وممارسات الرعاية التلطيفية</span><small dir="ltr">Palliative Care Research and Practice</small></li><li><span>مقدمة في علم التطبيق</span><small dir="ltr">Introduction to Implementation Science</small></li><li><span>تطوير الرعاية التلطيفية العالمية</span><small dir="ltr">Global Palliative Care Development</small></li><li><span>تصميم وتقييم التدخلات المعقدة (اختيارية)</span><small dir="ltr">Development and Evaluation of Complex Interventions</small></li><li><span>أطروحة بحثية</span><small dir="ltr">Dissertation</small></li></ul></details>
+<details><summary>شروط ومعلومات مهمة</summary><ul class="notes"><li>خلفية في مهنة صحية أو اجتماعية، أو علم مطبق على السلوك البشري أو التنظيمي، أو خبرة معادلة</li><li>بكالوريوس بمعدل <bdi dir="ltr">2:2</bdi> أو ما يعادله، ومقابلة غير رسمية مع مدير البرنامج</li><li>لغير الناطقين بالإنجليزية: <bdi dir="ltr">IELTS 6.5</bdi> ولا يقل أي قسم عن <bdi dir="ltr">6.0</bdi></li><li>بداية الدراسة في سبتمبر</li></ul></details>
+<a class="go" href="https://hyms.ac.uk/postgraduate-taught/pgcert-pgdip-msc-in-palliative-care-implementing-best-practice" target="_blank" rel="noopener">الصفحة الرسمية للبرنامج ←</a>
+</article><article class="card" data-mode="online">
+<div class="halo"></div>
+<p class="country">الولايات المتحدة</p>
+<h2>ماجستير العلوم في الرعاية التلطيفية</h2>
+<p class="en" dir="ltr">Master of Science in Palliative Care (MSPC)</p>
+<p class="uni">جامعة كولورادو أنشوتز الطبية، كلية الدراسات العليا</p>
+<dl><div class="fact"><dt>نظام الدراسة</dt><dd>عن بُعد <bdi dir="ltr">100%</bdi>، مع لقاءين مكثفين إلزاميين في عطلة نهاية الأسبوع عبر <bdi dir="ltr">Zoom</bdi></dd></div><div class="fact"><dt>المدة</dt><dd><bdi dir="ltr">33</bdi> ساعة معتمدة، وأقل مدة <bdi dir="ltr">22</bdi> شهراً</dd></div><div class="fact"><dt>الرسوم</dt><dd><strong><bdi dir="ltr">$1,250</bdi></strong> للساعة لغير المقيمين بالولاية، أي نحو <bdi dir="ltr">$41,250</bdi> (عام <bdi dir="ltr">2026-2027</bdi>)</dd></div><div class="fact"><dt>الشهادة</dt><dd>ماجستير علوم من جامعة حكومية معتمدة من <bdi dir="ltr">HLC</bdi></dd></div></dl>
+<details><summary>أبرز المواد</summary><ul class="mods"><li><span>المفاهيم الأساسية ومهارات التواصل</span><small dir="ltr">PALC 6510</small></li><li><span>تقييم وإدارة الألم الأساسية</span><small dir="ltr">PALC 6110</small></li><li><span>رعاية الأعراض متعددة التخصصات</span><small dir="ltr">PALC 6210 & 6220</small></li><li><span>الأمراض المتقدمة في البيئات الخاصة</span><small dir="ltr">PALC 6310, 6320, 6330</small></li><li><span>المفاهيم المتقدمة في إدارة الألم</span><small dir="ltr">PALC 6120</small></li><li><span>مشروع التخرج</span><small dir="ltr">PALC 6950 Capstone</small></li></ul></details>
+<details><summary>شروط ومعلومات مهمة</summary><ul class="notes"><li>تأكدي من الجامعة أن المتقدمين من خارج أمريكا مقبولون في هذا البرنامج، ومن الشروط الخاصة بهم</li><li>رسوم التقديم للدوليين <bdi dir="ltr">$75</bdi></li></ul></details>
+<a class="go" href="https://online.cuanschutz.edu/programs/palliative-care-ms" target="_blank" rel="noopener">الصفحة الرسمية للبرنامج ←</a>
+</article><article class="card" data-mode="hybrid">
+<div class="halo"></div>
+<p class="country">ويلز، المملكة المتحدة</p>
+<h2>ماجستير الطب التلطيفي للممارسين الصحيين</h2>
+<p class="en" dir="ltr">MSc Palliative Medicine for Health Care Professionals</p>
+<p class="uni">جامعة كارديف، كلية الطب (عضو في مجموعة راسل)</p>
+<dl><div class="fact"><dt>نظام الدراسة</dt><dd>أغلبه عن بُعد، مع <strong>حضور إلزامي</strong> حتى <bdi dir="ltr">5</bdi> أيام عمل في بداية كل سنة (السفر والسكن على الطالب)</dd></div><div class="fact"><dt>المدة</dt><dd>3 سنوات بدوام جزئي. يمكن الخروج بشهادة <bdi dir="ltr">PgCert</bdi> أو <bdi dir="ltr">PgDip</bdi></dd></div><div class="fact"><dt>الرسوم</dt><dd>للدوليين: <bdi dir="ltr">£10,225</bdi> ثم <bdi dir="ltr">£10,225</bdi> ثم <bdi dir="ltr">£3,408</bdi>، بإجمالي <strong><bdi dir="ltr">£23,858</bdi></strong>. يُطلب عربون <bdi dir="ltr">£3,000</bdi> (دفعة 2027)</dd></div><div class="fact"><dt>الشهادة</dt><dd>ماجستير علوم من جامعة كارديف</dd></div></dl>
+<details><summary>أبرز المواد</summary><ul class="mods"><li><span>المهارات الأساسية وإدارة الألم</span><small dir="ltr">Core Skills and Pain Management</small></li><li><span>إدارة الأعراض الجسدية</span><small dir="ltr">Physical Symptom Management</small></li><li><span>الرعاية في السنة الأخيرة من الحياة</span><small dir="ltr">Care in the Last Year of Life</small></li><li><span>قيادة خدمات الرعاية التلطيفية وتطويرها</span><small dir="ltr">Leading and Developing Services</small></li><li><span>الأخلاقيات والتحديات المعقدة: بالغين أو أطفال (اختيارية)</span><small dir="ltr">Ethical, Legal and Complex Challenges</small></li><li><span>أطروحة حتى 20 ألف كلمة</span><small dir="ltr">Dissertation</small></li></ul></details>
+<details><summary>شروط ومعلومات مهمة</summary><ul class="notes"><li>شهادة جامعية في تخصص مناسب مثل الطب أو التمريض أو الصيدلة أو العلاج الطبيعي أو الوظيفي أو طب الأسنان</li><li>تسجيل مهني ساري للبرنامج الكامل</li><li>خطاب من جهة العمل يثبت دوراً سريرياً حالياً مع مرضى الرعاية التلطيفية</li><li><bdi dir="ltr">IELTS 6.5</bdi> ولا يقل أي قسم عن <bdi dir="ltr">5.5</bdi></li></ul></details>
+<a class="go" href="https://www.cardiff.ac.uk/study/postgraduate/taught/courses/course/palliative-medicine-for-health-care-professionals-msc-part-time" target="_blank" rel="noopener">الصفحة الرسمية للبرنامج ←</a>
+</article></section>
+<footer>روجعت الرسوم ونظام الدراسة من صفحات الجامعات في ديسمبر 2026، وهي قابلة للتغيير.</footer>
+</main>
+<script>
+const tabs=document.querySelectorAll('.tab'),cards=document.querySelectorAll('.card'),hint=document.querySelector('.hint');
+tabs.forEach(t=>t.onclick=()=>{
+tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));
+cards.forEach(c=>{c.classList.remove('show');void c.offsetWidth;c.classList.toggle('show',c.dataset.mode===t.dataset.t)});
+hint.hidden=true;
+document.querySelector('.tabs').scrollIntoView({behavior:'smooth'});
+});
+</script></body></html>
